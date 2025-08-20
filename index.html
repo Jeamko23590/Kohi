@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kohee Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="video-background">
+      <video autoplay loop muted playsinline>
+        <source src="kape.mp4" type="video/mp4">
+        </video>
+    </div>
+    <h1>Kōhī habu</h1>
+    <p>ソノコウヒはナンデスカ</p>
+  </header>
+
+  <nav>
+    <a href="#gallery">Gallery</a>
+    <a href="#facts">Fun Facts</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+    <button id="openAuthModal" class="nav-btn">👤 Login</button>
+  </nav>
+  <!-- Auth Modal -->
+<div id="authModal" class="modal hidden">
+  <div class="modal-content">
+    <span id="closeAuthModal" class="close-btn">&times;</span>
+    <h2 id="authTitle">👤 Login / Register</h2>
+    <form id="authForm" class="modern-form">
+      <label>Email:
+        <input type="email" id="authEmail" required>
+      </label>
+      <label>Password:
+        <input type="password" id="authPassword" minlength="6" required>
+      </label>
+      <label>
+        <select id="authMode" required>
+          <option value="login">Login</option>
+          <option value="register">Register</option>
+        </select>
+      </label>
+      <button type="submit" class="form-btn">Submit</button>
+    </form>
+    <p id="authFeedback" class="form-feedback"></p>
+  </div>
+</div>
+
+  <div class="container">
+    <!-- Gallery -->
+    <section id="gallery">
+      <h2 class="section-title">☕ Types of Kōhī</h2>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="https://www.caffesociety.co.uk/blog/wp-content/upLoads/2019/02/Caffe-Society-Espresso-Expresso-Epresso-Coffee.jpg" alt="Espresso">
+          <div class="coffee-name">Espresso</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://methodicalcoffee.com/cdn/shop/articles/cap_47a36f78-b112-4140-9566-bfa073d3a8f8.jpg?v=1753728542&width=1200" alt="Cappuccino">
+          <div class="coffee-name">Cappuccino</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://i0.wp.com/melscoffeetravels.com/wp-content/uploads/2023/10/IMG_1565-scaled.jpg?fit=2560%2C1706&ssl=1" alt="Cold Brew">
+          <div class="coffee-name">Cold Brew</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://sleepyowl.co/cdn/shop/files/YHF02067_11_4_-min.jpg?v=1661156575" alt="Latte">
+          <div class="coffee-name">Latte</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://www.nescafe.com/ph/sites/default/files/2024-11/CP67_%28_209377858_%29_Nes_ConEco3.0_B2_Article24-YourCompleteCoffeeCupGuide_Image%208-1066%20%C3%97%20970_0.jpg" alt="Americano">
+          <div class="coffee-name">Americano</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://www.thespruceeats.com/thmb/POPhcPYBWx7fNJu8Bc7YjS-Flso=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/SES-mocha-4797918-hero-01-1-f8fb7ebd74914895b61366f6fc1d4b05.jpg" alt="Mocha">
+          <div class="coffee-name">Mocha</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fun Facts -->
+    <section id="facts">
+      <h2 class="section-title">💡 Tap for Fun Kōhī Facts</h2>
+      <div class="fact-box" onclick="showRandomFact()">
+        <p id="factText">Click me to reveal a cool coffee fact!</p>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="cultural-quiz">
+      <h2 class="section-title">🎯 No Quiz No Coffee</h2>
+      <div class="quiz-content">
+        <button onclick="quiz.start()" class="timer-btn">Start Quiz</button>
+      </div>
+    </section>
+
+    <!-- Brewing Timer -->
+    <section id="timer" class="brewing-timer">
+      <h2 class="section-title">⏱️ Coffee Brewing Timer</h2>
+      <div class="timer-display" id="timerDisplay">00:00</div>
+      <div class="timer-controls">
+        <button onclick="brewingTimer.start('Pour Over', 240)" class="timer-btn">Pour Over (4min)</button>
+        <button onclick="brewingTimer.start('Siphon', 180)" class="timer-btn">Siphon (3min)</button>
+        <button onclick="brewingTimer.start('Cold Brew', 600)" class="timer-btn">Cold Brew (10min)</button>
+        <button onclick="brewingTimer.pause()" class="timer-btn">Pause</button>
+        <button onclick="brewingTimer.reset()" class="timer-btn">Reset</button>
+      </div>
+    </section>
+
+    <!-- Coffee Pour Game -->
+    <section id="game" class="game-section">
+      <h2 class="section-title">🎮 Pour Your Coffee!</h2>
+      <div class="coffee-cup">
+        <div class="coffee-level" id="coffeeLevel" style="height: 0;"></div>
+      </div>
+      <button class="coffee-button" onclick="pourCoffee()">Pour Coffee</button>
+      <div class="game-status" id="gameStatus">Goal: Fill the cup to 90%!</div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order">
+      <h2 class="section-title">🛒 Order Your Kōhī</h2>
+      <div class="shop-grid">
+        <div class="product-card" data-coffee="Espresso">
+          <img src="https://www.caffesociety.co.uk/blog/wp-content/upLoads/2019/02/Caffe-Society-Espresso-Expresso-Epresso-Coffee.jpg" alt="Espresso" />
+          <h3>Espresso</h3>
+          <div class="options-container">
+            <label>Size:
+              <select class="size-select">
+                <option value="Small">Small</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Large">Large</option>
+              </select>
+            </label>
+            <label>Quantity:
+              <input type="number" class="qty-input" min="1" max="10" value="1" />
+            </label>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+
+        <div class="product-card" data-coffee="Cappuccino">
+          <img src="https://methodicalcoffee.com/cdn/shop/articles/cap_47a36f78-b112-4140-9566-bfa073d3a8f8.jpg?v=1753728542&width=1200" alt="Cappuccino" />
+          <h3>Cappuccino</h3>
+          <div class="options-container">
+            <label>Size:
+              <select class="size-select">
+                <option value="Small">Small</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Large">Large</option>
+              </select>
+            </label>
+            <label>Quantity:
+              <input type="number" class="qty-input" min="1" max="10" value="1" />
+            </label>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+
+        <div class="product-card" data-coffee="Cold Brew">
+          <img src="https://i0.wp.com/melscoffeetravels.com/wp-content/uploads/2023/10/IMG_1565-scaled.jpg?fit=2560%2C1706&ssl=1" alt="Cold Brew" />
+          <h3>Cold Brew</h3>
+          <div class="options-container">
+            <label>Size:
+              <select class="size-select">
+                <option value="Small">Small</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Large">Large</option>
+              </select>
+            </label>
+            <label>Quantity:
+              <input type="number" class="qty-input" min="1" max="10" value="1" />
+            </label>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+
+        <div class="product-card" data-coffee="Latte">
+          <img src="https://sleepyowl.co/cdn/shop/files/YHF02067_11_4_-min.jpg?v=1661156575" alt="Latte" />
+          <h3>Latte</h3>
+          <div class="options-container">
+            <label>Size:
+              <select class="size-select">
+                <option value="Small">Small</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Large">Large</option>
+              </select>
+            </label>
+            <label>Quantity:
+              <input type="number" class="qty-input" min="1" max="10" value="1" />
+            </label>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+
+        <div class="product-card" data-coffee="Americano">
+          <img src="https://www.nescafe.com/ph/sites/default/files/2024-11/CP67_%28_209377858_%29_Nes_ConEco3.0_B2_Article24-YourCompleteCoffeeCupGuide_Image%208-1066%20%C3%97%20970_0.jpg" alt="Americano" />
+          <h3>Americano</h3>
+          <div class="options-container">
+            <label>Size:
+              <select class="size-select">
+                <option value="Small">Small</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Large">Large</option>
+              </select>
+            </label>
+            <label>Quantity:
+              <input type="number" class="qty-input" min="1" max="10" value="1" />
+            </label>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+
+        <div class="product-card" data-coffee="Mocha">
+          <img src="https://www.thespruceeats.com/thmb/POPhcPYBWx7fNJu8Bc7YjS-Flso=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/SES-mocha-4797918-hero-01-1-f8fb7ebd74914895b61366f6fc1d4b05.jpg" alt="Mocha" />
+          <h3>Mocha</h3>
+          <div class="options-container">
+            <label>Size:
+              <select class="size-select">
+                <option value="Small">Small</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Large">Large</option>
+              </select>
+            </label>
+            <label>Quantity:
+              <input type="number" class="qty-input" min="1" max="10" value="1" />
+            </label>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+      <div id="cartSummary">
+        Your cart is empty.
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact">
+      <h2 class="section-title">📩 Contact Us</h2>
+      <form id="contactForm" class="modern-form">
+        <label>Name:
+          <input type="text" id="contactName" required>
+        </label>
+        <label>Email:
+          <input type="email" id="contactEmail" required>
+        </label>
+        <label>Message:
+          <textarea id="contactMessage" rows="4" required></textarea>
+        </label>
+        <button type="submit" class="form-btn">Send Message</button>
+      </form>
+      <p id="contactFeedback" class="form-feedback"></p>
+    </section>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-content">
+      <span id="closeCheckout" class="close-btn">&times;</span>
+      <h2>💳 Checkout</h2>
+      <form id="checkoutForm" class="modern-form">
+        <label>Full Name:
+          <input type="text" id="checkoutName" required>
+        </label>
+        <label>Email:
+          <input type="email" id="checkoutEmail" required>
+        </label>
+        <label>Phone:
+          <input type="tel" id="checkoutPhone" pattern="\d{10,}" required>
+        </label>
+        <label>Address:
+          <textarea id="checkoutAddress" rows="3" required></textarea>
+        </label>
+        <label>Payment Method:
+          <select id="checkoutPayment" required>
+            <option value="">Choose</option>
+            <option value="Card">Credit/Debit Card</option>
+            <option value="COD">Cash on Delivery</option>
+          </select>
+        </label>
+        <button type="submit" class="form-btn">Confirm Order</button>
+      </form>
+      <p id="checkoutFeedback" class="form-feedback"></p>
+    </div>
+    
+  </div>
+  <footer id="footer">
+    <p>© 2025 Kōhī habu | Brewed with ❤️</p>
+  </footer>
+ 
+
+
+
+  <!-- External JS file -->
+  <script src="script.js"></script>
+</body>
+
+</html>

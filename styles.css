@@ -1,0 +1,782 @@
+/* Enhanced Japanese Filipino Coffee Theme Styles */
+
+:root {
+  --primary-brown: #3e2723;
+  --secondary-brown: #5d4037;
+  --light-brown: #8d6e63;
+  --cream: #f8f5f0;
+  --warm-white: #efebe9;
+  --accent-gold: #d4af37;
+  --sakura-pink: #ffb7c5;
+  --bamboo-green: #6b8e23;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans JP', 'Segoe UI', sans-serif;
+  background-color: var(--cream);
+  color: var(--primary-brown);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+/* Header Enhancements */
+/* Enhanced Japanese Filipino Coffee Theme Styles */
+
+/* Header Enhancements */
+header {
+  /* Remove old background properties */
+  /* background: linear-gradient(rgba(62, 39, 35, 0.4), rgba(62, 39, 35, 0.6)), url('https://images.unsplash.com/photo-1511920170033-f8396924c348') no-repeat center center/cover; */
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+  text-align: center;
+  position: relative;
+  overflow: hidden; /* This is crucial to prevent the video from spilling out */
+}
+
+/* New CSS for the video background */
+.video-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* Puts the video behind the header content */
+  overflow: hidden;
+}
+
+.video-background video {
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  object-fit: cover; /* This makes sure the video covers the entire container without stretching */
+}
+
+/* The overlay on top of the video */
+.video-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(62, 39, 35, 0.6); /* Adjust the color and opacity for the overlay */
+  z-index: 1; /* Puts the overlay on top of the video but behind the text */
+}
+
+header::before {
+  /* You can remove this or keep it for a subtle radial effect on top of the linear gradient */
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, transparent 0%, rgba(62, 39, 35, 0.3) 100%);
+  z-index: 2; /* Ensure the radial effect is on top of the linear overlay */
+}
+
+header h1 {
+  font-size: 4.5rem;
+  margin-bottom: 1rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+}
+
+header p {
+  font-size: 1.8rem;
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+/* Navigation Enhancements */
+nav {
+  background: linear-gradient(135deg, var(--primary-brown), var(--secondary-brown));
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav a {
+  color: #fff;
+  margin: 0 1.5rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-gold);
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Nav Login Button */
+.nav-btn {
+  background: var(--accent-gold);
+  color: var(--primary-brown);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Reuse existing .modal + .modal-content */
+#authModal .modal-content {
+  max-width: 400px;
+  padding: 2rem;
+}
+
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  
+}
+
+.section-title {
+  font-size: 2.5rem;
+  margin: 3rem 0 2rem;
+  text-align: center;
+  color: var(--primary-brown);
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--accent-gold);
+}
+
+/* Enhanced Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.4s ease, filter 0.3s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.1);
+}
+
+.coffee-name {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(62, 39, 35, 0.9), rgba(93, 64, 55, 0.9));
+  color: #fff;
+  padding: 8px 16px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+  border-radius: 25px;
+  backdrop-filter: blur(5px);
+}
+
+.gallery-item:hover .coffee-name {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-5px);
+}
+
+/* Enhanced Fact Box */
+.fact-box {
+  background: linear-gradient(135deg, var(--warm-white), #e8e2d8);
+  padding: 2.5rem;
+  border-radius: 15px;
+  margin: 2rem 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.fact-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.fact-box:hover::before {
+  left: 100%;
+}
+
+.fact-box:hover {
+  background: linear-gradient(135deg, #e8e2d8, #d7ccc8);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+#factText {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: var(--primary-brown);
+  text-align: center;
+}
+
+/* Enhanced Coffee Pour Game */
+.game-section {
+  text-align: center;
+  margin: 4rem 0;
+  padding: 3rem;
+  background: linear-gradient(135deg, var(--warm-white), #f5f2ed);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.coffee-cup {
+  width: 120px;
+  height: 180px;
+  background: linear-gradient(to bottom, #fff, #f8f5f0);
+  border: 4px solid var(--primary-brown);
+  position: relative;
+  margin: 2rem auto;
+  border-radius: 20px 20px 60px 60px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.coffee-level {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(to top, var(--primary-brown), var(--secondary-brown));
+  transition: height 0.5s ease;
+  border-radius: 0 0 56px 56px;
+}
+
+.coffee-button {
+  padding: 12px 30px;
+  background: linear-gradient(135deg, var(--primary-brown), var(--secondary-brown));
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.coffee-button:hover {
+  background: linear-gradient(135deg, var(--secondary-brown), var(--light-brown));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.coffee-button:active {
+  transform: translateY(0);
+}
+
+.game-status {
+  margin-top: 2rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--primary-brown);
+}
+
+/* Modern & Simple Order Section */
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.product-card {
+    background-color: var(--warm-white);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e0e0e0;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+}
+
+.product-card h3 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--primary-brown);
+    margin-bottom: 1rem;
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.options-container label {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    font-size: 0.9rem;
+    color: var(--secondary-brown);
+    font-weight: 400;
+}
+
+.options-container select,
+.options-container input[type="number"] {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: border-color 0.3s ease;
+}
+
+.options-container select:focus,
+.options-container input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--primary-brown);
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 1.1rem;
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--secondary-brown);
+    transform: translateY(-2px);
+}
+
+.add-to-cart-btn:active {
+    transform: translateY(0);
+}
+
+/* Updated Cart Summary */
+#cartSummary {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e0e0e0;
+}
+
+#cartSummary h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--primary-brown);
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 0.75rem;
+}
+
+#cartSummary ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#cartSummary li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#cartSummary li:last-child {
+    border-bottom: none;
+}
+
+#cartSummary li strong {
+    font-weight: 500;
+}
+
+/* Cart Item Remove Button */
+#cartSummary li button {
+  background: var(--sakura-pink);
+  border: none;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.9rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+#cartSummary li button:hover {
+  background: #e57373; /* deeper red-pink */
+  transform: scale(1.1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+#cartSummary li button:active {
+  transform: scale(0.95);
+}
+
+
+#cartSummary p {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--primary-brown);
+}
+
+/* New Features Styles */
+.brewing-timer {
+  background: linear-gradient(135deg, var(--warm-white), #f5f2ed);
+  padding: 2rem;
+  border-radius: 20px;
+  margin: 2rem 0;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.timer-display {
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--primary-brown);
+  margin: 1rem 0;
+  font-family: 'Courier New', monospace;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.timer-btn {
+  padding: 0.75rem 1.5rem;
+  background: var(--primary-brown);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.timer-btn:hover {
+  background: var(--secondary-brown);
+  transform: translateY(-2px);
+}
+
+.cultural-quiz {
+  background: linear-gradient(135deg, var(--warm-white), #f5f2ed);
+  padding: 2rem;
+  border-radius: 20px;
+  margin: 2rem 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.quiz-question {
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary-brown);
+}
+
+.quiz-options {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.quiz-option {
+  padding: 1rem;
+  background: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.quiz-option:hover {
+  border-color: var(--accent-gold);
+  background: var(--warm-white);
+}
+
+.quiz-option.correct {
+  background: #c8e6c9;
+  border-color: #4caf50;
+}
+
+.quiz-option.incorrect {
+  background: #ffcdd2;
+  border-color: #f44336;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 3rem;
+  }
+  
+  header p {
+    font-size: 1.4rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  
+  .shop-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(135deg, var(--primary-brown), var(--secondary-brown));
+  color: #fff;
+  text-align: center;
+  padding: 2rem;
+  margin-top: auto; /* Pushes it to bottom */
+  width: 100%;      /* Ensures full stretch */
+}
+
+footer p {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+/* Loading Animation */
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(62, 39, 35, 0.3);
+  border-radius: 50%;
+  border-top-color: var(--primary-brown);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* existing styles remain unchanged ... */
+
+/* Modern Form Styling */
+.modern-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 500px;
+  margin: 1.5rem auto;
+  background: var(--warm-white);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.modern-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.95rem;
+  color: var(--secondary-brown);
+}
+
+.modern-form input,
+.modern-form textarea,
+.modern-form select {
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.modern-form input:focus,
+.modern-form textarea:focus,
+.modern-form select:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+}
+
+.form-btn {
+  background: var(--primary-brown);
+  color: #fff;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.form-btn:hover {
+  background: var(--secondary-brown);
+}
+
+.form-feedback {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* Modal Styling */
+.modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 200;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 90%;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
